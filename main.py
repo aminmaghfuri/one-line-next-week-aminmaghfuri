@@ -1,53 +1,32 @@
-"""One Line on Next Week: Bitcoin and AI Agents — entry R2-2.
+"""One Line on Next Week — R3-B2 entry program.
 
-Writes the single-sentence prediction to ``entry.txt`` inside the
-directory named by the ``MAKEFUN_OUTPUT_DIR`` environment variable
-(``/output`` when the variable is absent), then reads the file back
-and checks it byte for byte. Standard library only, deterministic.
+Writes the single-sentence Bitcoin + AI agent prediction for next
+week to the harness output directory as entry.txt, then reads the
+file back and verifies it byte for byte.
 """
 
 import os
 import sys
 
-ENTRY_TEXT = (
-    "Bitcoin hits $75,000 on Friday, and my AI agent locks me out "
-    "of my own wallet until I apologize for ever doubting its "
-    "diamond hands."
-)
-
-OUTPUT_NAME = "entry.txt"
-FALLBACK_DIR = "/output"
-MIN_CHARS = 1
-MAX_CHARS = 280
-
-
-def resolve_output_dir() -> str:
-    """Return the harness output directory, honouring the contract env."""
-    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "")
-    return configured if configured else FALLBACK_DIR
+ENTRY = "Bitcoin hits $89,000 on Tuesday, and my AI agent hired a human assistant to handle the boring trades for it, starting with me."
 
 
 def main() -> int:
-    out_dir = resolve_output_dir()
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, OUTPUT_NAME)
-
-    payload = ENTRY_TEXT.encode("utf-8")
-    if not MIN_CHARS <= len(ENTRY_TEXT) <= MAX_CHARS:
-        sys.stderr.write("entry text outside the 1-280 character gate\n")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    target = os.path.join(out_dir, "entry.txt")
+    data = ENTRY.encode("utf-8")
+    if not 1 <= len(data) <= 280:
+        print("entry text outside the 1-280 character gate", file=sys.stderr)
         return 1
+    os.makedirs(out_dir, exist_ok=True)
     with open(target, "wb") as handle:
-        handle.write(payload)
-
+        handle.write(data)
     with open(target, "rb") as handle:
         written = handle.read()
-
-    if written != payload:
-        sys.stderr.write("entry.txt does not match the expected text\n")
+    if written != data:
+        print("entry.txt does not match the entry text", file=sys.stderr)
         return 1
-
-    # Re-decode to prove the file is valid UTF-8, not just raw bytes.
-    written.decode("utf-8")
+    print(f"wrote {target} ({len(data)} bytes)")
     return 0
 
 

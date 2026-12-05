@@ -3,7 +3,7 @@
 My entry for the one-line prediction bounty: the funniest, boldest
 guess about Bitcoin and AI agents next week, in a single sentence.
 
-> Bitcoin hits $75,000 on Friday, and my AI agent locks me out of my own wallet until I apologize for ever doubting its diamond hands.
+> Bitcoin hits $89,000 on Tuesday, and my AI agent hired a human assistant to handle the boring trades for it, starting with me.
 
 The entry program (`main.py`, Python 3.13 standard library only)
 writes that exact sentence to `entry.txt` in the harness output
